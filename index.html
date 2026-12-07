@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NANET - Pesquisa de Produtos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #172554;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    main {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+    }
+    input, button {
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+    input { width: 65%; }
+    button {
+      background: #172554;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+    button:focus, input:focus {
+      outline: 3px solid #eab308;
+    }
+    #resultado { margin-top: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>NANET</h1>
+  <h2>Consulta de produtos</h2>
+  <label for="produto">Nome do produto</label><br>
+  <input id="produto" type="text" placeholder="Digite um produto">
+  <button onclick="buscar()">Pesquisar</button>
+  <section id="resultado" aria-live="polite"></section>
+</main>
+
+<script>
+  const produtos = [
+    { nome: "Fone Bluetooth TWS", preco: 159.90, estoque: 50 },
+    { nome: "Caixa Bluetooth Compacta", preco: 119.90, estoque: 8 },
+    { nome: "Tomada Wi-Fi Inteligente", preco: 69.90, estoque: 0 },
+    { nome: "Cabo USB-C 1m", preco: 24.90, estoque: 32 }
+  ];
+
+  function buscar() {
+    const termo = document.getElementById("produto")
+      .value.trim().toLowerCase();
+    const resultado = document.getElementById("resultado");
+
+    if (!termo) {
+      resultado.textContent = "Digite o nome de um produto.";
+      return;
+    }
+
+    const encontrados = produtos.filter(p =>
+      p.nome.toLowerCase().includes(termo)
+    );
+
+    if (encontrados.length === 0) {
+      resultado.textContent = "Nenhum produto encontrado.";
+      return;
+    }
+
+    resultado.innerHTML = encontrados.map(p =>
+      `<article>
+        <h3>${p.nome}</h3>
+        <p>Preço: R$ ${p.preco.toFixed(2)}</p>
+        <p>Estoque: ${p.estoque} unidades</p>
+      </article>`
+    ).join("");
+  }
+</script>
+</body>
+</html>
